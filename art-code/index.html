@@ -2707,8 +2707,8 @@
         "Technique: " + TYPES[p.type - 1],
         "Year: " + p.year,
         "Signature location: " + GRADES[p.grade - 1],
-        FLAG_A + ": " + p.flagA,
-        FLAG_B + ": " + p.flagB,
+        FLAG_A + ": " + (p.flagA ? "Yes" : "No"),
+        FLAG_B + ": " + (p.flagB ? "Yes" : "No"),
         "Issued: " + p.issued
       ].join("\n");
     });
