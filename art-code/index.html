@@ -132,7 +132,7 @@
       </div>
       <small id="diam"></small>
 
-      <label for="type">Medium</label><select id="type"></select>
+      <label for="type">Technique</label><select id="type"></select>
       <label for="year">Year</label><input id="year" type="number" min="1900" max="2100" step="1" required>
       <label for="grade">Signature location</label><select id="grade"></select>
       <label class="check"><input id="flagA" type="checkbox"> <span id="flagAName"></span></label>
@@ -2478,9 +2478,9 @@
     ];
 
     const TYPES = [ // up to 5
-      "Canvas",   // 1
-      "Zinc",     // 2
-      "Fiber Wood",     // 3
+      "Oil on Canvas",   // 1
+      "Oil on Zinc",     // 2
+      "Oil on Fiber Wood",     // 3
       // "Linen",    // 4
       // "Wool"    // 5
     ];
@@ -2700,13 +2700,13 @@
     handle("decodeForm", "decodeOut", async () => {
       const p = await decodeProduct(await getKeys(), $("code").value);
       return [
-        "Class: " + CLASSES[p.cls - 1],
+        "Category: " + CLASSES[p.cls - 1],
         "X: " + p.x + " cm",
         "Y: " + p.y + " cm",
         "Diameter Z: " + Math.hypot(p.x, p.y).toFixed(1) + " cm",
-        "Type: " + TYPES[p.type - 1],
+        "Technique: " + TYPES[p.type - 1],
         "Year: " + p.year,
-        "Grade: " + GRADES[p.grade - 1],
+        "Signature location: " + GRADES[p.grade - 1],
         FLAG_A + ": " + p.flagA,
         FLAG_B + ": " + p.flagB,
         "Issued: " + p.issued
